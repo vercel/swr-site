@@ -35,12 +35,12 @@ Par exemple, une instance de [JavaScript Map](https://developer.mozilla.org/en-U
 
 L'option `provider` de `SWRConfig` reçoit une fonction qui renvoie un [fournisseur de cache](#cache-provider). Le fournisseur sera ensuite utilisé par tous les hooks SWR à l'intérieur de cette limite `SWRConfig`. Par exemple:
 
-```jsx
+```tsx
 import useSWR, { SWRConfig } from 'swr'
 
 function App() {
   return (
-    <SWRConfig value={{ provider: () => new Map() }}>
+    <SWRConfig value={{ provider: () => new Map<string, any>() }}>
       <Page/>
     </SWRConfig>
   )
@@ -100,10 +100,10 @@ Le premier argument de la fonction `provider` est le fournisseur de cache de la 
 
 Vous pouvez synchroniser votre cache avec `localStorage`. Voici un exemple d'implémentation:
 
-```jsx
+```tsx
 function localStorageProvider() {
   // Pendant l'initialisation, nous restaurons les données de `localStorage` dans une map.
-  const map = new Map(JSON.parse(localStorage.getItem('app-cache') || '[]'))
+  const map = new Map<string, any>(JSON.parse(localStorage.getItem('app-cache') || '[]'))
 
   // Abant de décharger l'application, nous réécrivons toutes les données dans `localStorage`.
   window.addEventListener('beforeunload', () => {
@@ -132,11 +132,11 @@ Enfin utilisez-le comme fournisseur:
 
 Lorsque vous testez votre application, vous voudrez peut-être réinitialiser le cache SWR entre les cas de test. Vous pouvez simplement envelopper votre application avec un fournisseur de cache vide. Voici un exemple avec Jest:
 
-```jsx
+```tsx
 describe('test suite', async () => {
   it('test case', async () => {
     render(
-      <SWRConfig value={{ provider: () => new Map() }}>
+      <SWRConfig value={{ provider: () => new Map<string, any>() }}>
         <App/>
       </SWRConfig>
     )

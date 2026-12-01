@@ -35,12 +35,12 @@ interface Cache<Data> {
 
 `SWRConfig` の `provider` オプションは、 [キャッシュプロバイダー](#キャッシュプロバイダー)を返す関数を受け取ります。受け取ったプロバイダーは、その `SWRConfig` の範囲内のすべての SWR フックで使用されます。例：
 
-```jsx
+```tsx
 import useSWR, { SWRConfig } from 'swr'
 
 function App() {
   return (
-    <SWRConfig value={{ provider: () => new Map() }}>
+    <SWRConfig value={{ provider: () => new Map<string, any>() }}>
       <Page/>
     </SWRConfig>
   )
@@ -100,10 +100,10 @@ function Avatar() {
 
 キャッシュを `localStorage` で同期しても良いかもしれません。実装例は次の通りです：
 
-```jsx
+```tsx
 function localStorageProvider() {
   // 初期化時に、 `localStorage` から Map にデータを復元します。
-  const map = new Map(JSON.parse(localStorage.getItem('app-cache') || '[]'))
+  const map = new Map<string, any>(JSON.parse(localStorage.getItem('app-cache') || '[]'))
 
   // アプリが終了する前に、すべてのデータを `localStorage` に保存します。
   window.addEventListener('beforeunload', () => {
@@ -132,11 +132,11 @@ function localStorageProvider() {
 
 アプリケーションをテストするときは、テストケース間で SWR キャッシュをリセットすることをオススメします。空のキャッシュプロバイダーでアプリケーションをラップするだけです。 Jest の例を次に示します：
 
-```jsx
+```tsx
 describe('test suite', async () => {
   it('test case', async () => {
     render(
-      <SWRConfig value={{ provider: () => new Map() }}>
+      <SWRConfig value={{ provider: () => new Map<string, any>() }}>
         <App/>
       </SWRConfig>
     )
