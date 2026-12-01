@@ -35,12 +35,12 @@ interface Cache<Data> {
 
 `SWRConfig` 的 `provider` 选项接收一个返回[缓存 provider](#cache-provider) 的函数。该 provider 将被 `SWRConfig` 范围内的所有 SWR hook 使用。例如：
 
-```jsx
+```tsx
 import useSWR, { SWRConfig } from 'swr'
 
 function App() {
   return (
-    <SWRConfig value={{ provider: () => new Map() }}>
+    <SWRConfig value={{ provider: () => new Map<string, any>() }}>
       <Page/>
     </SWRConfig>
   )
@@ -100,10 +100,10 @@ function Avatar() {
 
 你可能希望将缓存同步到 `localStorage`。下面是一个示例实现：
 
-```jsx
+```tsx
 function localStorageProvider() {
   // 初始化时，我们将数据从 `localStorage` 恢复到一个 map 中。
-  const map = new Map(JSON.parse(localStorage.getItem('app-cache') || '[]'))
+  const map = new Map<string, any>(JSON.parse(localStorage.getItem('app-cache') || '[]'))
 
   // 在卸载 app 之前，我们将所有数据写回 `localStorage` 中。
   window.addEventListener('beforeunload', () => {
@@ -132,11 +132,11 @@ function localStorageProvider() {
 
 在测试应用程序时，你可能希望重置测试用例之间的 SWR 缓存。你可以简单地使用空缓存 provider 包装你的应用程序。下面是一个使用 Jest 的例子：
 
-```jsx
+```tsx
 describe('test suite', async () => {
   it('test case', async () => {
     render(
-      <SWRConfig value={{ provider: () => new Map() }}>
+      <SWRConfig value={{ provider: () => new Map<string, any>() }}>
         <App/>
       </SWRConfig>
     )
