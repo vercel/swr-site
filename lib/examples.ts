@@ -122,6 +122,7 @@ export async function logout() {
   },
   "infinite-loading": {
     "pages/index.jsx": `import useSWRInfinite from 'swr/infinite'
+import { useCallback } from 'react'
 import { fetchPage } from '../api'
 import '../styles.css'
 
@@ -136,6 +137,12 @@ export default function App() {
   const isLoadingMore = !data || data[size - 1] === undefined
   const isEmpty = data?.[data.length - 1]?.length === 0
 
+  // Keep the callback stable so it can be passed to effects or memoized
+  // children without triggering re-render loops.
+  const loadMore = useCallback(() => {
+    setSize((current) => current + 1)
+  }, [setSize])
+
   return (
     <main>
       <h1>Infinite loading</h1>
@@ -143,7 +150,7 @@ export default function App() {
       {error && <p role="alert">{error.message}</p>}
       <ul>{items.map((item) => <li key={item.id}>{item.title}</li>)}</ul>
       <button disabled={isLoadingMore || isValidating || isEmpty}
-        onClick={() => setSize(size + 1)}>
+        onClick={loadMore}>
         {isEmpty ? 'No more items' : isLoadingMore ? 'Loading…' : 'Load more'}
       </button>
     </main>
