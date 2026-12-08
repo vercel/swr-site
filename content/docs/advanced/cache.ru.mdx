@@ -149,7 +149,7 @@ function localStorageProvider() {
 ваше приложение пустым провайдером кеша. Вот пример с Jest:
 
 ```jsx
-describe('тестирование', async () => {
+describe('тестирование', () => {
   it('тестовый пример', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>
