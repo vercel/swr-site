@@ -40,7 +40,7 @@ function subscribe(key, { next }) {
 
 ```tsx
 function subscribe(key, { next }) {
-  const sub = remote.subscribe(key, (err, data) => next(err, prev => prev.concat(data)))
+  const sub = remote.subscribe(key, (err, data) => next(err, (prev = []) => prev.concat(data)))
   return () => sub.close()
 }
 ```

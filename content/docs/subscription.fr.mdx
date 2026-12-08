@@ -40,7 +40,7 @@ Vous pouvez également passer une fonction de mise à jour en tant que `data` à
 
 ```tsx
 function subscribe(key, { next }) {
-  const sub = remote.subscribe(key, (err, data) => next(err, prev => prev.concat(data)))
+  const sub = remote.subscribe(key, (err, data) => next(err, (prev = []) => prev.concat(data)))
   return () => sub.close()
 }
 ```
