@@ -133,7 +133,7 @@ function localStorageProvider() {
 アプリケーションをテストするときは、テストケース間で SWR キャッシュをリセットすることをオススメします。空のキャッシュプロバイダーでアプリケーションをラップするだけです。 Jest の例を次に示します：
 
 ```jsx
-describe('test suite', async () => {
+describe('test suite', () => {
   it('test case', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>
