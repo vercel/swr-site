@@ -460,7 +460,7 @@ A função de filtro é aplicada a todas as chaves de cache existentes, portanto
 
 ```jsx
 // ✅ chave de lista correspondente
-mutate((key) => key[0].startsWith('/api'), data)
+mutate((key) => Array.isArray(key) && typeof key[0] === 'string' && key[0].startsWith('/api'), data)
 // ✅ chave de string correspondente
 mutate((key) => typeof key === 'string' && key.startsWith('/api'), data)
 

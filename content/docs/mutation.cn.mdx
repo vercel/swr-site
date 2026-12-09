@@ -459,7 +459,7 @@ mutate(
 
 ```jsx
 // ✅ 匹配的数组 key 值
-mutate((key) => key[0].startsWith('/api'), data)
+mutate((key) => Array.isArray(key) && typeof key[0] === 'string' && key[0].startsWith('/api'), data)
 // ✅ 匹配字符串 key 值
 mutate((key) => typeof key === 'string' && key.startsWith('/api'), data)
 

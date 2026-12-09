@@ -472,7 +472,7 @@ mutate(
 
 ```jsx
 // ✅ совпадающий ключ массива
-mutate((key) => key[0].startsWith('/api'), data)
+mutate((key) => Array.isArray(key) && typeof key[0] === 'string' && key[0].startsWith('/api'), data)
 // ✅ совпадающий строковый ключ
 mutate((key) => typeof key === 'string' && key.startsWith('/api'), data)
 
