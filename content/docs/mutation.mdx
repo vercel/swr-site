@@ -479,7 +479,7 @@ The filter function is applied to all existing cache keys, so you should not ass
 
 ```jsx
 // ✅ matching array key
-mutate((key) => key[0].startsWith('/api'), data)
+mutate((key) => Array.isArray(key) && typeof key[0] === 'string' && key[0].startsWith('/api'), data)
 // ✅ matching string key
 mutate((key) => typeof key === 'string' && key.startsWith('/api'), data)
 
