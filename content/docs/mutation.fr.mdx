@@ -351,10 +351,14 @@ Parfois, la requête de mutation distante renvoie directement les données mises
 Vous pouvez activer l'option `populateCache` pour mettre à jour le cache pour `useSWR` avec la réponse de la mutation :
 
 ```jsx
-const updateTodo = () => fetch('/api/todos/1', {
-  method: 'PATCH',
-  body: JSON.stringify({ completed: true })
-})
+const updateTodo = async () => {
+  const response = await fetch('/api/todos/1', {
+    method: 'PATCH',
+    body: JSON.stringify({ completed: true })
+  })
+  if (!response.ok) throw new Error('Failed to update todo')
+  return response.json()
+}
 
 mutate('/api/todos', updateTodo, {
   populateCache: (updatedTodo, todos) => {
@@ -415,10 +419,12 @@ Avec `mutate`, vous pouvez passer une fonction asynchrone qui reçoit les donné
 mutate('/api/todos', async todos => {
   // Mettons à jour le todo avec l'ID `1` pour qu'il soit terminé,
   // L'API renvoie les données mises à jour
-  const updatedTodo = await fetch('/api/todos/1', {
+  const response = await fetch('/api/todos/1', {
     method: 'PATCH',
     body: JSON.stringify({ completed: true })
   })
+  if (!response.ok) throw new Error('Failed to update todo')
+  const updatedTodo = await response.json()
 
   // filtre la liste, et la renvoie avec l'élément mis à jour
   const filteredTodos = todos.filter(todo => todo.id !== '1')
