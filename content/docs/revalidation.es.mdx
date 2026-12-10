@@ -92,12 +92,6 @@ Estos dos hooks hacen exactamente lo mismo. Una vez que los datos se almacenan e
 
 ## Revalidate on Mount[#revalidate-on-mount]
 
-It's useful to force override SWR revalidation on mounting. By default, the value of `revalidateOnMount` is set to undefined.
+En un hook sin Suspense con una clave y un fetcher, establecer `revalidateOnMount` en `true` solicita la revalidación al montar. Con `false` se omite esa solicitud.
 
-A SWR hook mounts as:
-
-- First it checks if `revalidateOnMount` is defined. It starts request if it's true, stop if it's false.
-
-`revalidateIfStale` useful to control the mount behaviour. By default `revalidateIfStale` is set to true.
-
-If `revalidateIfStale` is set to true it only refetches if there's any cache data else it will not refetch.
+Cuando `revalidateOnMount` es `undefined` (por defecto), SWR solicita los datos al montar si no hay datos en caché ni datos de respaldo, incluso con `revalidateIfStale` en `false`. Si hay datos, solo revalida al montar cuando `revalidateIfStale` es `true` (por defecto).
