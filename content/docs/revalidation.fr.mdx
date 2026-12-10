@@ -84,3 +84,9 @@ useSWRImmutable(key, fetcher)
 `revalidateIfStale` contrôle si SWR doit revalider lorsqu'il est monté et qu'il y a des données obsolètes.
 
 Ces 2 hooks ci-dessus font **exactement la même chose**. Une fois que les données sont mises en cache, elles ne les demanderont plus jamais.
+
+## Revalidation au montage [#revalidate-on-mount]
+
+Pour un hook sans Suspense avec une clé et un fetcher, `revalidateOnMount` à `true` demande une revalidation au montage. À `false`, cette requête est ignorée.
+
+Si `revalidateOnMount` vaut `undefined` (par défaut), SWR récupère les données au montage en l’absence de données en cache ou de repli, même si `revalidateIfStale` vaut `false`. Si des données sont disponibles, SWR ne revalide au montage que si `revalidateIfStale` vaut `true` (par défaut).
