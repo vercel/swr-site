@@ -299,8 +299,8 @@ Nós podemos mudar nossa função `getKey` para:
 
 ```jsx
 const getKey = (pageIndex, previousPageData) => {
-  // alcançou o fim
-  if (previousPageData && !previousPageData.data) return null
+  // Nesta API, um nextCursor nulo ou ausente indica a última página.
+  if (previousPageData && (!previousPageData.data || previousPageData.nextCursor == null)) return null
 
   // primeira página, nós não temos `previousPageData`
   if (pageIndex === 0) return `/users?limit=10`
