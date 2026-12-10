@@ -44,10 +44,13 @@ A função `fetcher` aceita o parâmetro `key` como é, e a chave de cache tamb�
 Digamos que você tenha outra função que busca dados com um escopo de usuário: `fetchWithUser(api, user)`. Você pode fazer o seguinte:
 
 ```js
-const { data: user } = useSWR(['/api/user', token], fetchWithToken)
+const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithToken(url, token))
 
 // ...e então passá-lo como argumento para outro hook useSWR
-const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUser)
+const { data: orders } = useSWR(
+  user ? ['/api/orders', user] : null,
+  ([url, user]) => fetchWithUser(url, user)
+)
 ```
 
 Você pode passar diretamente um objeto como chave, e `fetcher` receberá esse objeto também:
@@ -55,6 +58,8 @@ Você pode passar diretamente um objeto como chave, e `fetcher` receberá esse o
 ```js
 const { data: orders } = useSWR({ url: '/api/orders', args: user }, fetcher)
 ```
+
+Mesmo quando `user` é `undefined`, o objeto continua sendo uma chave e o SWR chama `fetcher` com `args: undefined`. Para aguardar os dados do usuário, passe `null` como chave até que os dados estejam disponíveis.
 
 <Callout emoji="⚠️">
   Em versões antigas (< 1.1.0), SWR compara os argumentos  **superficialmente** em cada renderização e aciona a revalidação se algum deles foi alterado.
