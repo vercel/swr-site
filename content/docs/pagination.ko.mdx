@@ -301,8 +301,8 @@ GET /users?cursor=123&limit=10
 
 ```jsx
 const getKey = (pageIndex, previousPageData) => {
-  // 끝에 도달
-  if (previousPageData && !previousPageData.data) return null
+  // 이 API에서는 nextCursor가 null이거나 생략되면 마지막 페이지입니다.
+  if (previousPageData && (!previousPageData.data || previousPageData.nextCursor == null)) return null
 
   // 첫 페이지, `previousPageData`가 없음
   if (pageIndex === 0) return `/users?limit=10`
