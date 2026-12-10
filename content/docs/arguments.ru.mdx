@@ -43,10 +43,13 @@ const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithT
 Допустим, у вас есть другая функция, которая делает выборку данных с областью действия пользователя: `fetchWithUser(api, user)`. Вы можете сделать следующее:
 
 ```js
-const { data: user } = useSWR(['/api/user', token], fetchWithToken)
+const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithToken(url, token))
 
 // ...затем передать его в качестве аргумента другому хуку useSWR
-const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUser)
+const { data: orders } = useSWR(
+  user ? ['/api/orders', user] : null,
+  ([url, user]) => fetchWithUser(url, user)
+)
 ```
 
 Вы можете напрямую передать объект в качестве ключа, и `fetcher` тоже получит этот объект:
@@ -54,6 +57,8 @@ const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUs
 ```js
 const { data: orders } = useSWR({ url: '/api/orders', args: user }, fetcher)
 ```
+
+Даже если `user` равен `undefined`, объект остаётся ключом, и SWR вызывает `fetcher` с объектом, у которого `args` равен `undefined`. Чтобы отложить запрос до получения данных пользователя, передавайте `null` в качестве ключа.
 
 <Callout emoji="⚠️">
   В более старых версиях (< 1.1.0) SWR **поверхностно** сравнивает аргументы при каждом рендеринге и запускает повторную проверку, если какой-либо из них изменился.

@@ -42,10 +42,13 @@ const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithT
 假设你还有另一个使用用户范围来请求数据的函数：`fetchWithUser(api, user)`。你可以执行以下操作：
 
 ```js
-const { data: user } = useSWR(['/api/user', token], fetchWithToken)
+const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithToken(url, token))
 
 // ...然后将其作为参数传递给另一个 useSWR hook
-const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUser)
+const { data: orders } = useSWR(
+  user ? ['/api/orders', user] : null,
+  ([url, user]) => fetchWithUser(url, user)
+)
 ```
 
 你可以直接传递一个对象作为 key，`fetcher` 也会接收该对象：
@@ -53,6 +56,8 @@ const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUs
 ```js
 const { data: orders } = useSWR({ url: '/api/orders', args: user }, fetcher)
 ```
+
+即使 `user` 为 `undefined`，这个对象仍然是有效的 key，因此 SWR 会调用 `fetcher`，传入的对象中 `args` 为 `undefined`。如果需要等待用户数据，请在数据就绪前使用 `null` 作为 key。
 
 <Callout emoji="⚠️">
   在旧版本(< 1.1.0)中，SWR 会**浅**比较每次渲染时的参数，如果其中任何一个发生了变化，就会触发重新验证。

@@ -44,10 +44,13 @@ const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithT
 사용자 범위로 데이터를 가져오는 `fetchWithUser(api, user)` 함수가 있다고 해봅시다. 다음과 같이 사용할 수 있습니다.
 
 ```js
-const { data: user } = useSWR(['/api/user', token], fetchWithToken)
+const { data: user } = useSWR(['/api/user', token], ([url, token]) => fetchWithToken(url, token))
 
 // ...그 후, 이를 또 다른 useSWR hook의 인자로 전달하세요
-const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUser)
+const { data: orders } = useSWR(
+  user ? ['/api/orders', user] : null,
+  ([url, user]) => fetchWithUser(url, user)
+)
 ```
 
 객체를 키로써 바로 전달할 수 있으며 `fetcher`가 그 객체를 받습니다.
@@ -55,6 +58,8 @@ const { data: orders } = useSWR(user ? ['/api/orders', user] : null, fetchWithUs
 ```js
 const { data: orders } = useSWR({ url: '/api/orders', args: user }, fetcher)
 ```
+
+`user`가 `undefined`여도 이 객체는 키로 사용되므로 SWR은 `args`가 `undefined`인 객체를 전달해 `fetcher`를 호출합니다. 사용자 데이터를 기다리려면 데이터가 준비될 때까지 키로 `null`을 전달하세요.
 
 <Callout emoji="⚠️">
   이전 버전(< 1.1.0)에서는, SWR은 렌더링할 때마다 인자들을 **얕게** 비교하며, 변경이 있으면 갱신을 트리거합니다.
