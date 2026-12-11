@@ -106,7 +106,7 @@ function logger(useSWRNext) {
     }
 
     // 使用新的 fetcher 执行 hook。
-    return useSWRNext(key, extendedFetcher, config)
+    return useSWRNext(key, fetcher ? extendedFetcher : fetcher, config)
   }
 }
 

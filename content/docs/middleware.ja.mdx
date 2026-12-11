@@ -106,7 +106,7 @@ function logger(useSWRNext) {
     }
 
     // 新しいフェッチャーでフックを実行します。
-    return useSWRNext(key, extendedFetcher, config)
+    return useSWRNext(key, fetcher ? extendedFetcher : fetcher, config)
   }
 }
 
