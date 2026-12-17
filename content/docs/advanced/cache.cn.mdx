@@ -133,7 +133,7 @@ function localStorageProvider() {
 在测试应用程序时，你可能希望重置测试用例之间的 SWR 缓存。你可以简单地使用空缓存 provider 包装你的应用程序。下面是一个使用 Jest 的例子：
 
 ```jsx
-describe('test suite', async () => {
+describe('test suite', () => {
   it('test case', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>

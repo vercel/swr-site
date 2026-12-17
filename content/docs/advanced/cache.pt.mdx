@@ -136,7 +136,7 @@ Em seguida, use-o como provider:
 Ao testar seu aplicativo, talvez você queira redefinir o cache SWR entre os casos de teste. Você pode simplesmente envolver seu aplicativo com um cache provider vazio. Aqui está um exemplo com Jest:
 
 ```jsx
-describe('test suite', async () => {
+describe('test suite', () => {
   it('test case', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>

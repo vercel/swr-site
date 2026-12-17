@@ -133,7 +133,7 @@ function localStorageProvider() {
 애플리케이션을 테스트할 때, 테스트 케이스 간 SWR 캐시를 초기화하길 원할 수도 있습니다. 간단하게 빈 캐시 공급자로 애플리케이션을 감싸면 됩니다. 다음은 Jest를 사용한 예시입니다.
 
 ```jsx
-describe('test suite', async () => {
+describe('test suite', () => {
   it('test case', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>

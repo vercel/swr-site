@@ -133,7 +133,7 @@ Then use it as a provider:
 When testing your application, you might want to reset the SWR cache between test cases. You can simply wrap your application with an empty cache provider. Here's an example with Jest:
 
 ```jsx
-describe('test suite', async () => {
+describe('test suite', () => {
   it('test case', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map() }}>
