@@ -106,7 +106,7 @@ function logger(useSWRNext) {
     }
 
     // Выполняем хук с новым fetcher-ом.
-    return useSWRNext(key, extendedFetcher, config)
+    return useSWRNext(key, fetcher ? extendedFetcher : fetcher, config)
   }
 }
 

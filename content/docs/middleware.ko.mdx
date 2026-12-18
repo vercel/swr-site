@@ -107,7 +107,7 @@ function logger(useSWRNext) {
     }
 
     // 새로운 fetcher로 hook을 실행합니다.
-    return useSWRNext(key, extendedFetcher, config)
+    return useSWRNext(key, fetcher ? extendedFetcher : fetcher, config)
   }
 }
 
