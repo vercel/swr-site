@@ -99,6 +99,31 @@ function App() {
 
 You could also check TypeScript examples of `useSWRSubscription` at [this page](/docs/typescript#useswrsubscription)
 
+### Fallback data [#fallback-data]
+
+To show initial data before a subscription receives its first event, pass
+`fallbackData` in the hook's options:
+
+```tsx
+const { data } = useSWRSubscription('notifications', subscribe, {
+  fallbackData: []
+})
+```
+
+SWR keeps subscription data separate from `useSWR` data with the same key.
+If you provide data through `SWRConfig`'s `fallback` instead, the subscription
+uses the serialized key prefixed with `$sub$`. For a string key, that looks
+like this:
+
+```tsx
+<SWRConfig value={{ fallback: { '$sub$notifications': [] } }}>
+  <Notifications />
+</SWRConfig>
+```
+
+The prefix is an implementation detail. Prefer `fallbackData` when you only
+need to set the initial value for one hook.
+
 ### Deduplication [#deduplication]
 
 `useSWRSubscription` deduplicates the subscription requests with the same key.
