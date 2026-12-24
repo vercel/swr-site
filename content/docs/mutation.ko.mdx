@@ -471,7 +471,7 @@ mutate(
 
 ```jsx
 // ✅ 일치하는 배열 키
-mutate((key) => key[0].startsWith('/api'), data)
+mutate((key) => Array.isArray(key) && typeof key[0] === 'string' && key[0].startsWith('/api'), data)
 // ✅ 일치하는 문자열 키
 mutate((key) => typeof key === 'string' && key.startsWith('/api'), data)
 
