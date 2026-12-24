@@ -357,10 +357,14 @@ remote mutation 요청이 업데이트 된 데이터를 직접 반환하는 경�
 `populateCache` 옵션을 활성화하여 mutation 응답으로 `useSWR`에 대한 캐시를 업데이트 할 수 있습니다.
 
 ```jsx
-const updateTodo = () => fetch('/api/todos/1', {
-  method: 'PATCH',
-  body: JSON.stringify({ completed: true })
-})
+const updateTodo = async () => {
+  const response = await fetch('/api/todos/1', {
+    method: 'PATCH',
+    body: JSON.stringify({ completed: true })
+  })
+  if (!response.ok) throw new Error('Failed to update todo')
+  return response.json()
+}
 
 mutate('/api/todos', updateTodo, {
   populateCache: (updatedTodo, todos) => {
@@ -424,10 +428,12 @@ mutation 후에는 `useSWR`에 진행 중인 요청을 버리고 재검증 하�
 mutate('/api/todos', async todos => {
   // ID `1`의 할 일을 업데이트 하여 완료해 봅시다.
   // 이 API는 업데이트 된 데이터를 반환합니다.
-  const updatedTodo = await fetch('/api/todos/1', {
+  const response = await fetch('/api/todos/1', {
     method: 'PATCH',
     body: JSON.stringify({ completed: true })
   })
+  if (!response.ok) throw new Error('Failed to update todo')
+  const updatedTodo = await response.json()
 
   // 목록을 필터링 하고 업데이트 된 항목과 함께 반환됩니다.
   const filteredTodos = todos.filter(todo => todo.id !== '1')

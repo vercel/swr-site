@@ -358,10 +358,14 @@ function Profile () {
 Вы можете включить опцию `populateCache`, чтобы обновить кеш для `useSWR` ответом мутации:
 
 ```jsx
-const updateTodo = () => fetch('/api/todos/1', {
-  method: 'PATCH',
-  body: JSON.stringify({ completed: true })
-})
+const updateTodo = async () => {
+  const response = await fetch('/api/todos/1', {
+    method: 'PATCH',
+    body: JSON.stringify({ completed: true })
+  })
+  if (!response.ok) throw new Error('Failed to update todo')
+  return response.json()
+}
 
 mutate('/api/todos', updateTodo, {
   populateCache: (updatedTodo, todos) => {
@@ -425,10 +429,12 @@ function Profile() {
 mutate('/api/todos', async todos => {
   // давайте отметим задачу с идентификатором `1` как завершённую,
   // этот API возвращает обновленные данные
-  const updatedTodo = await fetch('/api/todos/1', {
+  const response = await fetch('/api/todos/1', {
     method: 'PATCH',
     body: JSON.stringify({ completed: true })
   })
+  if (!response.ok) throw new Error('Failed to update todo')
+  const updatedTodo = await response.json()
 
   // фильтруем список и возвращаем его с обновленным элементом
   const filteredTodos = todos.filter(todo => todo.id !== '1')

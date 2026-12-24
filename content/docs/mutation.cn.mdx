@@ -351,10 +351,14 @@ function Profile () {
 你可以启用 `populateCache` 选项，用数据更改的响应来更新 `useSWR` 的缓存。
 
 ```jsx
-const updateTodo = () => fetch('/api/todos/1', {
-  method: 'PATCH',
-  body: JSON.stringify({ completed: true })
-})
+const updateTodo = async () => {
+  const response = await fetch('/api/todos/1', {
+    method: 'PATCH',
+    body: JSON.stringify({ completed: true })
+  })
+  if (!response.ok) throw new Error('Failed to update todo')
+  return response.json()
+}
 
 mutate('/api/todos', updateTodo, {
   populateCache: (updatedTodo, todos) => {
@@ -413,10 +417,12 @@ function Profile() {
 ```jsx
 mutate('/api/todos', async todos => {
   // 让我们将 ID 为 `1` 的待办事项更新为已完成
-  const updatedTodo = await fetch('/api/todos/1', {
+  const response = await fetch('/api/todos/1', {
     method: 'PATCH',
     body: JSON.stringify({ completed: true })
   })
+  if (!response.ok) throw new Error('Failed to update todo')
+  const updatedTodo = await response.json()
 
   // 过滤列表并返回更新后的待办项
   const filteredTodos = todos.filter(todo => todo.id !== '1')
