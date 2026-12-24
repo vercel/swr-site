@@ -40,7 +40,7 @@ You could also pass a updater function as `data` to `next`, which will receive t
 
 ```tsx
 function subscribe(key, { next }) {
-  const sub = remote.subscribe(key, (err, data) => next(err, prev => prev.concat(data)))
+  const sub = remote.subscribe(key, (err, data) => next(err, (prev = []) => prev.concat(data)))
   return () => sub.close()
 }
 ```
