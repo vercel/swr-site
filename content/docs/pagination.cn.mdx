@@ -290,8 +290,8 @@ GET /users?cursor=123&limit=10
 
 ```jsx
 const getKey = (pageIndex, previousPageData) => {
-  // 已经到最后一页
-  if (previousPageData && !previousPageData.data) return null
+  // 此 API 使用 null 或省略 nextCursor 来表示最后一页。
+  if (previousPageData && (!previousPageData.data || previousPageData.nextCursor == null)) return null
 
   // 在首页时，没有 `previousPageData`
   if (pageIndex === 0) return `/users?limit=10`

@@ -301,8 +301,8 @@ GET /users?cursor=123&limit=10
 
 ```jsx
 const getKey = (pageIndex, previousPageData) => {
-  // достигнут конец
-  if (previousPageData && !previousPageData.data) return null
+  // В этом API значение null или отсутствие nextCursor означает последнюю страницу.
+  if (previousPageData && (!previousPageData.data || previousPageData.nextCursor == null)) return null
 
   // первая страница, у нас нет `previousPageData`
   if (pageIndex === 0) return `/users?limit=10`

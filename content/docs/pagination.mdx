@@ -307,8 +307,8 @@ We can change our `getKey` function to:
 
 ```jsx
 const getKey = (pageIndex, previousPageData) => {
-  // reached the end
-  if (previousPageData && !previousPageData.data) return null
+  // In this API, a null or omitted nextCursor marks the last page.
+  if (previousPageData && (!previousPageData.data || previousPageData.nextCursor == null)) return null
 
   // first page, we don't have `previousPageData`
   if (pageIndex === 0) return `/users?limit=10`
