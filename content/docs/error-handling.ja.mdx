@@ -68,11 +68,8 @@ useSWR('/api/user', fetcher, {
     // 404では再試行しない。
     if (error.status === 404) return
 
-    // 特定のキーでは再試行しない。
-    if (key === '/api/user') return
-
     // 再試行は10回までしかできません。
-    if (retryCount >= 10) return
+    if (retryCount > 10) return
 
     // 5秒後に再試行します。
     setTimeout(() => revalidate({ retryCount }), 5000)

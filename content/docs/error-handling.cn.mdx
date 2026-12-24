@@ -64,11 +64,8 @@ useSWR('/api/user', fetcher, {
     // 404 时不重试。
     if (error.status === 404) return
 
-    // 特定的 key 时不重试。
-    if (key === '/api/user') return
-
     // 最多重试 10 次。
-    if (retryCount >= 10) return
+    if (retryCount > 10) return
 
     // 5秒后重试。
     setTimeout(() => revalidate({ retryCount: retryCount }), 5000)

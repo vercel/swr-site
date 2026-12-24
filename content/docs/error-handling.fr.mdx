@@ -68,11 +68,8 @@ useSWR('/api/user', fetcher, {
     // Ne jamais retenter sur 404.
     if (error.status === 404) return
 
-    // Ne pas retenter pour un clé spécifique.
-    if (key === '/api/user') return
-
     // Retenter 10 fois uniquement.
-    if (retryCount >= 10) return
+    if (retryCount > 10) return
 
     // Délai de 5 secondes avant la prochaine tentative.
     setTimeout(() => revalidate({ retryCount }), 5000)
