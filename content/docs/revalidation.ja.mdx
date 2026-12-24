@@ -87,12 +87,6 @@ useSWRImmutable(key, fetcher)
 
 ## マウント時の再検証[#revalidate-on-mount]
 
-マウント時に SWR の再検証を強制的にオーバライドするのに役立ちます。デフォルトでは、 `revalidateOnMount` の値は未定義に設定されています。
+Suspense を使わず、キーと fetcher があるフックでは、`revalidateOnMount` を `true` にするとマウント時に再検証を要求し、`false` にするとそのリクエストをスキップします。
 
-SWR フックは以下のようにマウントします。
-
-- まず、 `revalidateOnMount` が定義されているかどうかを確認します。値が true ならリクエストを開始し、false なら停止します。
-
-`revalidateIfStale` はマウントの動作を制御するのに役立ちます。デフォルトでは `revalidateIfStale` は true に設定されています。
-
-`revalidateIfStale` を true に設定すると、キャッシュデータがある時のみ再フェッチし、ない場合は再フェッチしません。
+`revalidateOnMount` が `undefined`（デフォルト）の場合、キャッシュデータもフォールバックデータもなければ、`revalidateIfStale` が `false` でもマウント時に取得します。データがある場合は、`revalidateIfStale` が `true`（デフォルト）のときだけマウント時に再検証します。

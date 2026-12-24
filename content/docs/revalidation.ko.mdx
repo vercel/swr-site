@@ -87,12 +87,6 @@ useSWRImmutable(key, fetcher)
 
 ## 마운트 시 자동 갱신[#revalidate-on-mount]
 
-마운트 시 SWR의 재검증 동작을 강제로 변경하는 것이 유용할 수 있습니다. 기본적으로 `revalidateOnMount`의 값은 `undefined`로 설정되어 있습니다.
+Suspense를 사용하지 않고 키와 fetcher가 있는 훅에서는 `revalidateOnMount`가 `true`이면 마운트 시 재검증을 요청하고, `false`이면 이 요청을 건너뜁니다.
 
-SWR 훅이 마운트될 때의 동작:
-
-- 먼저 `revalidateOnMount`가 정의되어 있는지 확인합니다. true이면 요청을 시작하고, false이면 요청을 중단합니다.
-
-또한, `revalidateIfStale` 옵션은 마운트 시 자동 갱신 동작을 제어하는 데 유용합니다. 기본적으로 `revalidateIfStale`의 값은 true입니다.
-
-`revalidateIfStale`가 true이면, 캐시된 데이터가 있을 경우에만 다시 가져오고, 캐시 데이터가 없으면 가져오지 않습니다.
+`revalidateOnMount`가 `undefined`(기본값)이고 캐시 데이터와 폴백 데이터가 모두 없으면 `revalidateIfStale`가 `false`여도 마운트 시 데이터를 가져옵니다. 데이터가 있으면 `revalidateIfStale`가 `true`(기본값)일 때만 마운트 시 재검증합니다.

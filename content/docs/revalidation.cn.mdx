@@ -87,12 +87,6 @@ useSWRImmutable(key, fetcher)
 
 ## 挂载时重新请求[#revalidate-on-mount]
 
-在组件挂载时，强制覆盖 SWR 的重新请求，这非常有用。默认情况下，`revalidateOnMount`的值为`undefined`。
+对于提供了有效 key 和 fetcher 且未启用 Suspense 的 hook，将 `revalidateOnMount` 设为 `true` 会在挂载时请求重新验证，设为 `false` 则跳过该请求。
 
-SWR hook 挂载过程如下:
-
-- 首先，它检查是否定义了 `revalidateOnMount`。如果为 `true`，则开始请求，如果为 `false`，则停止请求。
-
-`revalidateIfStale` 有助于控制挂载行为。默认情况下，`revalidateIfStale` 设置为 `true`。
-
-如果 `revalidateIfStale` 设置为 `true`，则只有存在缓存数据时才会重新获取数据，否则不会重新获取。
+当 `revalidateOnMount` 为 `undefined`（默认值）时，如果既没有缓存数据也没有回退数据，SWR 会在挂载时获取数据，即使 `revalidateIfStale` 为 `false`。如果已有数据，则仅在 `revalidateIfStale` 为 `true`（默认值）时重新验证。
