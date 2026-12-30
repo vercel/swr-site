@@ -41,12 +41,12 @@ interface Cache<Data> {
 Опция `provider` в `SWRConfig` получает функцию, которая возвращает [провайдер кеша](#провайдер-кеша).
 Затем провайдер будет использоваться всеми хуками SWR в пределах `SWRConfig`. Например:
 
-```jsx
+```tsx
 import useSWR, { SWRConfig } from 'swr'
 
 function App() {
   return (
-    <SWRConfig value={{ provider: () => new Map() }}>
+    <SWRConfig value={{ provider: () => new Map<string, any>() }}>
       <Page/>
     </SWRConfig>
   )
@@ -113,10 +113,10 @@ function Avatar() {
 
 Возможно, вы захотите синхронизировать свой кеш с `localStorage`. Вот пример реализации:
 
-```jsx
+```tsx
 function localStorageProvider() {
   // При инициализации мы восстанавливаем данные из `localStorage` в Map.
-  const map = new Map(JSON.parse(localStorage.getItem('app-cache') || '[]'))
+  const map = new Map<string, any>(JSON.parse(localStorage.getItem('app-cache') || '[]'))
 
   // Перед выгрузкой приложения мы записываем все данные обратно в `localStorage`.
   window.addEventListener('beforeunload', () => {
@@ -148,11 +148,11 @@ function localStorageProvider() {
 При тестировании приложения вы можете сбросить кеш SWR между тестами. Вы можете просто обернуть
 ваше приложение пустым провайдером кеша. Вот пример с Jest:
 
-```jsx
+```tsx
 describe('тестирование', async () => {
   it('тестовый пример', async () => {
     render(
-      <SWRConfig value={{ provider: () => new Map() }}>
+      <SWRConfig value={{ provider: () => new Map<string, any>() }}>
         <App/>
       </SWRConfig>
     )

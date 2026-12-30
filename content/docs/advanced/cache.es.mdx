@@ -35,12 +35,12 @@ For example, a [JavaScript Map](https://developer.mozilla.org/en-US/docs/Web/Jav
 
 The `provider` option of `SWRConfig` receives a function that returns a [cache provider](#cache-provider). The provider will then be used by all SWR hooks inside that `SWRConfig` boundary. For example:
 
-```jsx
+```tsx
 import useSWR, { SWRConfig } from 'swr'
 
 function App() {
   return (
-    <SWRConfig value={{ provider: () => new Map() }}>
+    <SWRConfig value={{ provider: () => new Map<string, any>() }}>
       <Page/>
     </SWRConfig>
   )
@@ -100,10 +100,10 @@ The first argument for the `provider` function is the cache provider of the uppe
 
 You might want to sync your cache to `localStorage`. Here's an example implementation:
 
-```jsx
+```tsx
 function localStorageProvider() {
   // When initializing, we restore the data from `localStorage` into a map.
-  const map = new Map(JSON.parse(localStorage.getItem('app-cache') || '[]'))
+  const map = new Map<string, any>(JSON.parse(localStorage.getItem('app-cache') || '[]'))
 
   // Before unloading the app, we write back all the data into `localStorage`.
   window.addEventListener('beforeunload', () => {
@@ -132,11 +132,11 @@ Then use it as a provider:
 
 When testing your application, you might want to reset the SWR cache between test cases. You can simply wrap your application with an empty cache provider. Here's an example with Jest:
 
-```jsx
+```tsx
 describe('test suite', async () => {
   it('test case', async () => {
     render(
-      <SWRConfig value={{ provider: () => new Map() }}>
+      <SWRConfig value={{ provider: () => new Map<string, any>() }}>
         <App/>
       </SWRConfig>
     )
