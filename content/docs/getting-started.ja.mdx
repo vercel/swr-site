@@ -43,6 +43,8 @@ function Profile ({ userId }) {
 通常、 リクエストには "loading" 、 "ready" 、 "error" の三つの状態があります。 `data` と `error` と `isLoading` の値を使ってリクエストの現在の状態を判断し、
 対応する UI を返すことができます。
 
+API を用意せずに SWR を試すには、<Link href="/examples/basic">インタラクティブな例</Link>を開いて、模擬データの在庫数を更新してみてください。
+
 ## 再利用可能にする [#make-it-reusable]
 
 ウェブアプリを構築する際に、 UI の多くの場所でデータを再利用する必要があるかもしれません。 SWR では再利用可能なデータフックを作るのは驚くほど簡単です：

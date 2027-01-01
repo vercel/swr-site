@@ -42,6 +42,8 @@ function Profile ({ userId }) {
 
 Normalement, il y a 3 états possibles pour une requête : "loading", "ready" ou "error". Vous pouvez utiliser la valeur de `data`, `error` et `isLoading` pour déterminer l'état actuel de la requête, et renvoyer l'interface utilisateur correspondante.
 
+Pour essayer SWR sans configurer d’API, ouvrez l’<Link href="/examples/basic">exemple interactif</Link> et actualisez le stock simulé.
+
 ## Réutilisation [#make-it-reusable]
 
 Quand vous construisez une application web, vous pouvez avoir besoin de réutiliser les données à plusieurs endroits de l'interface utilisateur. Il est incroyablement facile de créer des hooks de données réutilisables au-dessus de SWR :
